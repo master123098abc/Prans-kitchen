@@ -1,0 +1,6 @@
+{
+  "name": "Pran's Pickle",
+  "description": "Luxury jungle-themed pickle eCommerce store",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

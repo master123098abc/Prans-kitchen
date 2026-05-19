@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-jungle-deep: #1a2e1a;
+  --color-jungle-moss: #2d4a2d;
+  --color-jungle-gold: #c8a84b;
+  --color-jungle-cream: #f5f0e8;
+  --color-jungle-fog: rgba(255,255,255,0.15);
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-jungle-deep);
+  color: var(--color-jungle-cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Scroll Zoom Effect Container */
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -20;
+  background-image: url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=2674&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  transform-origin: center center;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.parallax-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -19;
+  background: linear-gradient(to bottom, rgba(26, 46, 26, 0.4) 0%, rgba(26, 46, 26, 0.95) 100%);
+}
+
+/* Fog Animation */
+.fog-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fog-layer {
+  position: absolute;
+  top: 0;
+  width: 300vw;
+  height: 100vh;
+  background-image: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 80%);
+  background-size: 100vw 100vh;
+  background-repeat: repeat-x;
+  animation: drift linear infinite;
+}
+
+.fog-layer-1 { opacity: 0.08; animation-duration: 60s; top: 20%; animation-direction: normal; }
+.fog-layer-2 { opacity: 0.12; animation-duration: 40s; top: 10%; animation-direction: reverse; }
+.fog-layer-3 { opacity: 0.06; animation-duration: 80s; top: 40%; animation-direction: normal; }
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100vw); }
+}
+
+/* Birds Animation */
+.birds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bird {
+  position: absolute;
+  left: -50px;
+  fontSize: 24px;
+  color: #0b1a0b; /* very dark green/black */
+  animation: fly linear infinite, flap 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  0% { transform: translateX(-5vw) translateY(0); }
+  100% { transform: translateX(110vw) translateY(-20vh); }
+}
+
+@keyframes flap {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.4); }
+}
+
+/* Fireflies Animation */
+.fireflies-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-jungle-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px var(--color-jungle-gold);
+  animation: floatUp 15s linear infinite, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(110vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 4px 1px var(--color-jungle-gold); opacity: 0.6; }
+  100% { box-shadow: 0 0 12px 3px var(--color-jungle-gold); opacity: 1; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-jungle-deep); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-jungle-moss); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-jungle-gold); 
+}
+
+/* Glass effect for navbar */
+.jungle-glass {
+  background: rgba(26, 46, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 168, 75, 0.2);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to right, #e6d088, #c8a84b, #967a28);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fog overlay */
+.fog-intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+}
+
+/* Left fog panel */
+.fog-left {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0.95),
+    rgba(200,230,200,0.90)
+  );
+  animation: fogLeft 2.5s ease-in-out 
+    0.5s forwards;
+}
+
+/* Right fog panel */
+.fog-right {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to left,
+    rgba(255,255,255,0.95),
+    rgba(200,230,200,0.90)
+  );
+  animation: fogRight 2.5s ease-in-out 
+    0.5s forwards;
+}
+
+@keyframes fogLeft {
+  0% { 
+    transform: translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fogRight {
+  0% { 
+    transform: translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Store name reveal in fog */
+.fog-store-name {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  text-align: center;
+  animation: nameReveal 3s ease-in-out 
+    forwards;
+  pointer-events: none;
+}
+
+.fog-store-name h1 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #1a2e1a;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.fog-store-name p {
+  font-size: 12px;
+  color: #2d4a2d;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+@keyframes nameReveal {
+  0% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
